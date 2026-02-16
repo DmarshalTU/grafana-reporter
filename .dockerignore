@@ -1,0 +1,9 @@
+nimcache/
+nimbledeps/
+.git/
+.gitignore
+.idea/
+*.md
+!README.md
+*.log
+rust-mcp-server-template/

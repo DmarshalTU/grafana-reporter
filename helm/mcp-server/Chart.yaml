@@ -1,0 +1,16 @@
+apiVersion: v2
+name: mcp-server
+description: A Helm chart for Model Context Protocol (MCP) Server built with Nim
+type: application
+version: 0.0.1
+appVersion: "0.0.1"
+keywords:
+  - mcp
+  - model-context-protocol
+  - nim
+maintainers:
+  - name: Denis Tu
+    email: dmarshaltu@gmail.com
+home: https://github.com/dmarshaltu/nim-mcp-server-template
+sources:
+  - https://github.com/dmarshaltu/nim-mcp-server-template

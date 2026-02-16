@@ -1,0 +1,30 @@
+# Nim build artifacts
+nimcache/
+nimbledeps/
+mcp_server
+*.exe
+*.out
+*.app
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.o
+*.so
+*.dylib
+*.dll
+
+# Logs
+*.log
+
+# Reference template (kept locally)
+rust-mcp-server-template/
