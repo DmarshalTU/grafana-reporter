@@ -26,5 +26,12 @@ Thumbs.db
 # Logs
 *.log
 
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
 # Reference template (kept locally)
 rust-mcp-server-template/

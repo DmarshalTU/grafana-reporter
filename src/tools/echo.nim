@@ -2,11 +2,12 @@
 ##
 ## Example tool that demonstrates the basic structure for implementing
 ## MCP tools. The echo tool takes a message parameter and returns it,
-## optionally with a configurable prefix from kmcp.yaml.
+## optionally with a configurable prefix from the ``ECHO_PREFIX``
+## environment variable.
 
-import std/json
+import std/[json, os]
 import registry
-import ../core/[protocol, utils]
+import ../core/protocol
 
 
 proc registerEcho*(reg: ToolRegistry) =
@@ -36,9 +37,8 @@ proc registerEcho*(reg: ToolRegistry) =
     if message.len == 0:
       raise newException(ToolError, "Missing required parameter: message")
 
-    # Load optional prefix from tool configuration
-    let config = getToolConfig("echo")
-    let prefix = config{"prefix"}.getStr("")
+    # Load optional prefix from environment variable
+    let prefix = getEnv("ECHO_PREFIX", "")
 
     # Build result with optional prefix
     let resultMsg = if prefix.len == 0: message

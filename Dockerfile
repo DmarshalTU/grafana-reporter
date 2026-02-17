@@ -8,18 +8,18 @@
 # =============================================================================
 FROM nimlang/nim:2.2.0-alpine AS builder
 
+# Install build dependencies for SQLite and OpenSSL
+RUN apk add --no-cache sqlite-dev openssl-dev
+
 WORKDIR /app
 
 # Copy dependency and config files first for Docker layer caching
 COPY mcp_server.nimble nim.cfg ./
 
-# Copy source code and tool configuration
+# Copy source code
 COPY src/ ./src/
-COPY kmcp.yaml ./
 
 # Build the application with release optimizations
-# --opt:speed enables maximum optimization
-# --passL:-static produces a fully static binary (musl-based on Alpine)
 RUN nimble build -y -d:release --opt:speed
 
 # Strip the binary to reduce size
@@ -30,18 +30,22 @@ RUN strip mcp_server
 # =============================================================================
 FROM alpine:3.19
 
-# Install only runtime dependencies
-# ca-certificates needed for HTTPS if tools make external API calls
-RUN apk add --no-cache ca-certificates
+# Install runtime dependencies
+# ca-certificates: HTTPS (Teams webhook)
+# sqlite-libs: SQLite database
+# libssl/libcrypto: OpenSSL for HTTPS
+RUN apk add --no-cache ca-certificates sqlite-libs libssl3 libcrypto3
 
 # Create non-root user for security
 RUN addgroup -S mcpuser && adduser -S mcpuser -G mcpuser
 
 WORKDIR /app
 
-# Copy compiled binary and configuration from builder
+# Create data directory for SQLite database (mount PVC here)
+RUN mkdir -p /data && chown mcpuser:mcpuser /data
+
+# Copy compiled binary from builder
 COPY --from=builder /app/mcp_server /app/mcp_server
-COPY --from=builder /app/kmcp.yaml /app/kmcp.yaml
 
 # Change ownership to non-root user
 RUN chown -R mcpuser:mcpuser /app
@@ -60,6 +64,8 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 ENV MCP_TRANSPORT_MODE=http
 ENV HOST=0.0.0.0
 ENV PORT=3000
+ENV DB_PATH=/data/alerts.db
+ENV REPORT_SCHEDULE_TIME=18:00
 
 # Run the server
 CMD ["./mcp_server"]

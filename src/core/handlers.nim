@@ -68,8 +68,9 @@ proc handleToolsCall*(reg: ToolRegistry, id: JsonNode,
       "isError": true
     })
   except CatchableError as e:
+    stderr.writeLine("Internal tool error [" & toolName & "]: " & e.msg)
     makeResponse(id, %*{
-      "content": [{"type": "text", "text": "Internal error: " & e.msg}],
+      "content": [{"type": "text", "text": "Internal server error"}],
       "isError": true
     })
 

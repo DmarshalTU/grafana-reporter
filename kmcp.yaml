@@ -1,8 +1,0 @@
-name: mcp-server
-framework: nim-stdlib
-version: 0.1.0
-description: Model Context Protocol server built with Nim
-
-tools:
-  echo:
-    prefix: "Echo: "

@@ -93,6 +93,15 @@ env: []
 # Environment variables from secrets/configmaps
 envFrom: []
 
+# Persistent volume for SQLite database
+persistence:
+  enabled: true
+  storageClass: ""
+  accessModes:
+    - ReadWriteOnce
+  size: 1Gi
+  mountPath: /data
+
 # MCP Server specific configuration
 mcp:
   serverName: "mcp-server"
@@ -100,6 +109,9 @@ mcp:
   transportMode: "http"
   host: "0.0.0.0"
   port: 3000
+  dbPath: "/data/alerts.db"
+  reportScheduleTime: "18:00"
+  teamsWebhookUrl: ""  # Set via --set or secret
 
 # Health check configuration
 healthCheck:
